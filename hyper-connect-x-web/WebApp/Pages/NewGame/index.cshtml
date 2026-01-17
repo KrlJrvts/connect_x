@@ -1,0 +1,29 @@
+@page
+@model WebApp.Pages.NewGame.IndexModel
+@{
+    ViewData["Title"] = "Game Mode";
+}
+
+<div class="menu-title">
+   Select Game Mode
+</div>
+
+<div class="menu-buttons">
+    <a asp-page="/NewGame/Preset/Index" class="btn menu-btn text-white">
+        Preset Games
+    </a>
+
+    <a asp-page="/NewGame/Custom/Index" class="btn menu-btn text-white">
+        Custom Game
+    </a>
+</div>
+
+<div class="menu-footer">
+    <a asp-page="/Index" class="btn menu-btn-small menu-btn-outline">
+        Return
+    </a>
+
+    <button type="button" class="btn menu-btn-small text-white" onclick="closeGameWindow()">
+        Exit
+    </button>
+</div>

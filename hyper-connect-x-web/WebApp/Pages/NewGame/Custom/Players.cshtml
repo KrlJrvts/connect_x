@@ -1,0 +1,69 @@
+@page
+@model WebApp.Pages.NewGame.Custom.PlayersModel
+@{
+    ViewData["Title"] = "Players Setup";
+}
+
+<div class="menu-title">
+    Connect X game for fun and study
+</div>
+
+<div class="menu-subtitle">
+    Players Menu - Custom @Model.CustomColumns x @Model.CustomRows
+</div>
+
+<form method="post">
+    <input type="hidden" asp-for="CustomRows" />
+    <input type="hidden" asp-for="CustomColumns" />
+    <input type="hidden" asp-for="CustomWinSequence" />
+    <input type="hidden" asp-for="IsCylindrical" />
+    
+    <div class="row justify-content-center">
+        <div class="col-10 col-md-8 col-lg-6">
+
+            <div class="mb-2">
+                <label class="form-label">Game name (save ID)</label>
+                <input asp-for="GameName" class="form-control" required />
+            </div>
+
+            <div class="mb-2">
+                <label class="form-label">Player 1 name</label>
+                <input asp-for="Player1Name" class="form-control" />
+            </div>
+
+            <div class="mb-2">
+                <label class="form-label">Player 2 name</label>
+                <input asp-for="Player2Name" class="form-control" />
+            </div>
+
+            <div class="mb-2">
+                <label class="form-label">Game mode</label>
+                <select asp-for="GameMode" class="form-select">
+                    <option value="h_vs_h">Meatbag vs Meatbag</option>
+                    <option value="h_vs_ai">Meatbag vs AI</option>
+                    <option value="ai_vs_ai">AI vs AI</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <div class="text-center mt-4">
+        <button type="submit" class="btn menu-btn text-white">
+            Start Game
+        </button>
+    </div>
+</form>
+
+<div class="menu-footer">
+    <a asp-page="/NewGame/Custom/Index" class="btn menu-btn-small menu-btn-outline">
+        Return
+    </a>
+
+    <a asp-page="/Index" class="btn menu-btn-small menu-btn-outline">
+        Return Main Menu
+    </a>
+
+    <button type="button" class="btn menu-btn-small text-white" onclick="closeGameWindow()">
+        Exit
+    </button>
+</div>

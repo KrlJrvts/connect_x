@@ -1,0 +1,23 @@
+﻿@page
+@model WebApp.Pages.IndexModel
+@{
+    ViewData["Title"] = "Main Menu";
+}
+
+<div class="menu-title">
+    Connect X game for fun and study
+</div>
+
+<div class="menu-buttons">
+    <a asp-page="/NewGame/Index" class="btn menu-btn text-white">
+        New Game
+    </a>
+
+    <a asp-page="/LoadGame/Index" class="btn menu-btn text-white">
+        Load Game
+    </a>
+
+    <button type="button" class="btn menu-btn text-white" onclick="closeGameWindow()">
+        Exit
+    </button>
+</div>

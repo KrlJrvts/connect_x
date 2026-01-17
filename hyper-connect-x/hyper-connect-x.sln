@@ -1,0 +1,58 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ConsoleApp", "ConsoleApp\ConsoleApp.csproj", "{BD92A121-D57B-4A79-976E-B92478C17A19}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GameLib", "GameLib\GameLib.csproj", "{DC19D893-56DD-48FF-94AE-97D40C66BFA4}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BoardLib", "BoardLib\BoardLib.csproj", "{DB02BF7D-D98D-45FC-ABE7-28D64C63C36C}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PlayersLib", "PlayersLib\PlayersLib.csproj", "{7EA312FC-8A79-4437-B1E4-AA3DF34D63C5}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MenuLib", "MenuLib\MenuLib.csproj", "{544B3A74-9718-49DA-BFD6-AB4BC66C8E94}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Utils", "Utils\Utils.csproj", "{673A1080-093D-4347-B5BC-08D80D80255D}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UI", "UI\UI.csproj", "{CC9A2C6F-7DC0-401F-A78C-E11CCF505BF9}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Database", "Database\Database.csproj", "{D21FD520-72F7-4A0A-8532-42CEF1C63DD8}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{BD92A121-D57B-4A79-976E-B92478C17A19}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{BD92A121-D57B-4A79-976E-B92478C17A19}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{BD92A121-D57B-4A79-976E-B92478C17A19}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{BD92A121-D57B-4A79-976E-B92478C17A19}.Release|Any CPU.Build.0 = Release|Any CPU
+		{DC19D893-56DD-48FF-94AE-97D40C66BFA4}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DC19D893-56DD-48FF-94AE-97D40C66BFA4}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DC19D893-56DD-48FF-94AE-97D40C66BFA4}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DC19D893-56DD-48FF-94AE-97D40C66BFA4}.Release|Any CPU.Build.0 = Release|Any CPU
+		{DB02BF7D-D98D-45FC-ABE7-28D64C63C36C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DB02BF7D-D98D-45FC-ABE7-28D64C63C36C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DB02BF7D-D98D-45FC-ABE7-28D64C63C36C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DB02BF7D-D98D-45FC-ABE7-28D64C63C36C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7EA312FC-8A79-4437-B1E4-AA3DF34D63C5}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7EA312FC-8A79-4437-B1E4-AA3DF34D63C5}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7EA312FC-8A79-4437-B1E4-AA3DF34D63C5}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7EA312FC-8A79-4437-B1E4-AA3DF34D63C5}.Release|Any CPU.Build.0 = Release|Any CPU
+		{544B3A74-9718-49DA-BFD6-AB4BC66C8E94}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{544B3A74-9718-49DA-BFD6-AB4BC66C8E94}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{544B3A74-9718-49DA-BFD6-AB4BC66C8E94}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{544B3A74-9718-49DA-BFD6-AB4BC66C8E94}.Release|Any CPU.Build.0 = Release|Any CPU
+		{673A1080-093D-4347-B5BC-08D80D80255D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{673A1080-093D-4347-B5BC-08D80D80255D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{673A1080-093D-4347-B5BC-08D80D80255D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{673A1080-093D-4347-B5BC-08D80D80255D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{CC9A2C6F-7DC0-401F-A78C-E11CCF505BF9}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{CC9A2C6F-7DC0-401F-A78C-E11CCF505BF9}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{CC9A2C6F-7DC0-401F-A78C-E11CCF505BF9}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{CC9A2C6F-7DC0-401F-A78C-E11CCF505BF9}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D21FD520-72F7-4A0A-8532-42CEF1C63DD8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D21FD520-72F7-4A0A-8532-42CEF1C63DD8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D21FD520-72F7-4A0A-8532-42CEF1C63DD8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D21FD520-72F7-4A0A-8532-42CEF1C63DD8}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal

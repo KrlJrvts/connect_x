@@ -1,0 +1,15 @@
+:root {
+    --hcx-bg: #020617;              /* overall page background (very dark) */
+    --hcx-accent: #e11d48;          /* primary accent (hyper red/pink) */
+    --hcx-accent-soft: #f97316;     /* secondary accent (orange) */
+    --hcx-shell-bg: #020617;        /* inner shell background */
+    --hcx-shell-border: rgba(248, 250, 252, 0.1);
+    --hcx-shell-shadow: 0 28px 60px rgba(15, 23, 42, 0.9);
+    --hcx-text-main: #e5e7eb;
+    --hcx-text-muted: #9ca3af;
+
+    --hcx-slot-bg: #111827;
+    --hcx-slot-border: #020617;
+    --hcx-slot-p1: #f97316;          /* P1 */
+    --hcx-slot-p2: #22c55e;          /* P2 */
+}

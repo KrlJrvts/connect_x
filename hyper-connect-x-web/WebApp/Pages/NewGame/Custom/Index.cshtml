@@ -1,0 +1,78 @@
+@page
+@model WebApp.Pages.NewGame.Custom.IndexModel
+@{
+    ViewData["Title"] = "Custom Game";
+}
+
+<div class="menu-title">
+    Set up custom Connect X game
+</div>
+
+<form method="post">
+    @* Show all validation errors in a Bootstrap warning box *@
+    @*<div asp-validation-summary="All" class="alert alert-warning" role="alert"></div>*@
+
+    <div class="row justify-content-center">
+        <div class="col-10 col-md-8 col-lg-6">
+
+            <div class="mb-2">
+                <label asp-for="CustomRows" class="form-label">Rows (height)</label>
+                <input asp-for="CustomRows"
+                       class="form-control"
+                       type="number"
+                       min="4"
+                       max="20" />
+                <span asp-validation-for="CustomRows" class="text-danger small"></span>
+            </div>
+
+            <div class="mb-2">
+                <label asp-for="CustomColumns" class="form-label">Columns (width)</label>
+                <input asp-for="CustomColumns"
+                       class="form-control"
+                       type="number"
+                       min="4"
+                       max="20" />
+                <span asp-validation-for="CustomColumns" class="text-danger small"></span>
+            </div>
+
+            <div class="mb-2">
+                <label asp-for="CustomWinSequence" class="form-label">Winning sequence length</label>
+                <input asp-for="CustomWinSequence"
+                       class="form-control"
+                       type="number"
+                       min="3"
+                       max="@(Math.Min(Model.CustomRows, Model.CustomColumns))" />
+                <span asp-validation-for="CustomWinSequence" class="text-danger small"></span>
+            </div>
+
+            <div class="form-check mt-2">
+                <input asp-for="IsCylindrical" class="form-check-input" />
+                <label class="form-check-label" asp-for="IsCylindrical">
+                    Cylindrical board
+                </label>
+            </div>
+        </div>
+    </div>
+
+    <div class="text-center mt-4">
+        <button type="submit" class="btn menu-btn text-white">
+            Continue to Players
+        </button>
+    </div>
+</form>
+
+<div class="menu-footer">
+    <a asp-page="/NewGame/Index" class="btn menu-btn-small menu-btn-outline">
+        Return
+    </a>
+
+    <a asp-page="/Index" class="btn menu-btn-small menu-btn-outline">
+        Return Main Menu
+    </a>
+
+    <button type="button" class="btn menu-btn-small text-white" onclick="closeGameWindow()">
+        Exit
+    </button>
+</div>
+
+@* No Scripts section needed, no partials *@

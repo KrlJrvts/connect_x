@@ -1,0 +1,152 @@
+@page "{id}"
+@model WebApp.Pages.PlayModel
+@{
+    var board = Model.Brain.GetBoard();
+    var width = board.Width;
+    var height = board.Height;
+
+    // These may need to be adjusted to match your actual GameBrain / GameConfig API.
+    // Example guesses:
+    var winLen = Model.Brain.Config.WinningSequence;
+    var isCyl = Model.Brain.Config.IsCilinder;
+    //int winLen = 4;          // TODO: replace with real property
+   // bool isCyl = false;      // TODO: replace with real property
+}
+
+<div class="menu-title">
+    Connect X game for fun and study
+</div>
+
+<div class="text-center mb-2">
+    @if (!Model.Brain.IsGameOver)
+    {
+        <div>
+            Turn: <strong>@Model.Brain.CurrentPlayer.Name</strong>
+        </div>
+    }
+    else
+    {
+        <div class="fw-bold">
+            Game over!
+            @if (Model.Brain.WinnerId > 0)
+            {
+                <div class="text-success mt-2">
+                    🎉 Winner: <strong>@Model.Brain.Players[Model.Brain.WinnerId - 1].Name</strong>
+                </div>
+            }
+            else
+            {
+                <div class="text-warning mt-2">
+                    🤝 It's a tie! No winner.
+                </div>
+            }
+        </div>
+    }
+</div>
+
+<div class="game-board-wrapper">
+    <div class="game-board">
+
+        <!-- Board -->
+        @for (var row = 0; row < height; row++)
+        {
+            <div class="board-row">
+                @for (var col = 0; col < width; col++)
+                {
+                    var cell = board.GetPiece(row, col);  // adjust indexer if needed
+                    int playerId = cell;          // assuming 0=empty, 1=P1, 2=P2
+
+                    var classes = "piece-slot";
+                    if (playerId == 1) classes += " piece-p1";
+                    if (playerId == 2) classes += " piece-p2";
+
+                    if (Model.LastMoveRow.HasValue &&
+                        Model.LastMoveCol.HasValue &&
+                        Model.LastMoveRow.Value == row &&
+                        Model.LastMoveCol.Value == col)
+                    {
+                        classes += " piece-highlight";
+                    }
+
+                    <div class="@classes">
+                        @if (playerId != 0)
+                        {
+                            @(playerId == 1 ? "X" : "O")
+                        }
+                    </div>
+                }
+            </div>
+        }
+
+        <!-- Column selection buttons -->
+        @if (!Model.Brain.IsGameOver && !Model.Brain.CurrentPlayer.IsAi)
+        {
+            <form method="post"
+                  asp-page-handler="Move"
+                  asp-route-id="@Model.GameId">
+
+                <div class="column-buttons">
+                    @for (var col = 0; col < width; col++)
+                    {
+                        <button type="submit"
+                                name="col"
+                                value="@col"
+                                class="btn btn-primary column-btn">
+                            @col
+                        </button>
+                    }
+                </div>
+            </form>
+        }
+
+    </div>
+</div>
+
+<!-- Rules summary under the board -->
+<div class="mt-4">
+    <div class="p-3 rounded-3 shadow-sm bg-body-tertiary text-dark">
+        <h6 class="mb-2 text-uppercase fw-semibold">Current game rules</h6>
+        <p class="mb-1">
+            Board: <strong>@height</strong> rows × <strong>@width</strong> columns.
+        </p>
+        <p class="mb-1">
+            Winning condition: <strong>@winLen</strong> in a row.
+        </p>
+        <p class="mb-0">
+            Board type:
+            <strong>@(isCyl ? "Cylindrical (wraps left/right)" : "Standard rectangle")</strong>
+        </p>
+    </div>
+</div>
+
+
+<!-- Simple navigation under the game -->
+<div class="menu-footer">
+    <a asp-page="/Index"
+       class="btn menu-btn-small menu-btn-outline">
+        Return Main menu
+    </a>
+
+    <a asp-page="./Play"
+       asp-route-id="@Model.GameId"
+       class="btn menu-btn-small btn-secondary">
+        Refresh
+    </a>
+
+    <button type="button"
+            class="btn menu-btn-small text-white"
+            onclick="closeGameWindow()">
+        Exit
+    </button>
+</div>
+
+
+@if (!Model.Brain.IsGameOver && Model.Brain.CurrentPlayer.IsAi)
+{
+    <p class="text-center mt-3">
+        <span class="badge text-bg-secondary">
+            @Model.Brain.CurrentPlayer.Name (AI) is thinking...
+        </span>
+    </p>
+    <meta http-equiv="refresh" content="2" />
+}

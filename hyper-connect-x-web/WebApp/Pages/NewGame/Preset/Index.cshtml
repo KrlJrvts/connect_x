@@ -1,0 +1,44 @@
+@page
+@model WebApp.Pages.NewGame.Preset.IndexModel
+@{
+    ViewData["Title"] = "Preset Games";
+}
+
+<div class="menu-title">
+    Select Preset Game
+</div>
+
+
+@if (Model.Configs?.Any() == true)
+{
+    <div class="menu-buttons mb-3">
+        @foreach (var cfg in Model.Configs)
+        {
+            <a asp-page="/NewGame/Preset/Players" 
+               asp-route-configId="@cfg.Id"
+               class="btn menu-btn text-white">
+                @cfg.Name
+            </a>
+        }
+    </div>
+}
+else
+{
+    <p class="text-center text-muted">
+        No preset configurations found in database.
+    </p>
+}
+
+<div class="menu-footer">
+    <a asp-page="/NewGame/Index" class="btn menu-btn-small menu-btn-outline">
+        Return
+    </a>
+
+    <a asp-page="/Index" class="btn menu-btn-small menu-btn-outline">
+        Return Main Menu
+    </a>
+
+    <button type="button" class="btn menu-btn-small text-white" onclick="closeGameWindow()">
+        Exit
+    </button>
+</div>
